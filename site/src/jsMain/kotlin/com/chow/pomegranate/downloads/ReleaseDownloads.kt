@@ -7,9 +7,9 @@ import kotlinx.coroutines.await
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.js.Promise
 
-internal const val PROJECT_URL = "https://github.com/chanwingchow/Pomegranate"
+internal const val PROJECT_URL = "https://github.com/pompose/Pomegranate"
 internal const val LATEST_RELEASE_URL = "$PROJECT_URL/releases/latest"
-private const val RELEASE_API = "https://api.github.com/repos/chanwingchow/Pomegranate/releases/latest"
+private const val RELEASE_API = "https://api.github.com/repos/pompose/Pomegranate/releases/latest"
 
 internal enum class Platform(val label: String) {
     ANDROID("Android"),

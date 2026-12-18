@@ -2,7 +2,8 @@ name: Publish website
 
 on:
   push:
-    branches: [website]
+    branches: [main]
+  workflow_dispatch:
 
 concurrency:
   group: github-pages
@@ -28,7 +29,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh api "repos/$GITHUB_REPOSITORY/releases/latest" \
+          if gh api "repos/pompose/Pomegranate/releases/latest" \
             --jq '{tag_name, assets: [.assets[] | {name, browser_download_url}]}' > "$RUNNER_TEMP/release.json"; then
             cp "$RUNNER_TEMP/release.json" site/src/jsMain/resources/public/release.json
           else

@@ -30,6 +30,8 @@ import org.jetbrains.compose.web.dom.Span
 import org.jetbrains.compose.web.dom.Text
 import org.w3c.dom.events.Event
 
+private const val IOS_INVITE = "mailto:chanwingchow@163.com?subject=TestFlight%20Pomegranate"
+
 @Composable
 internal fun Downloads() {
     var device by remember { mutableStateOf(Device(null)) }
@@ -56,12 +58,13 @@ internal fun Downloads() {
         attr("aria-label", "下载小石榴")
     }) {
         Div(attrs = { classes("download-split") }) {
-            A(href = recommended?.url ?: LATEST_RELEASE_URL, attrs = {
+            val ios = device.platform == Platform.IOS
+            A(href = if (ios) IOS_INVITE else recommended?.url ?: LATEST_RELEASE_URL, attrs = {
                 classes("download-primary")
                 if (recommended != null) attr("title", recommended.type.label)
             }) {
                 Text(
-                    when (recommended?.type?.platform) {
+                    if (ios) "申请内测" else when (recommended?.type?.platform) {
                         Platform.ANDROID -> "下载 APK"
                         null -> "查看发布页"
                         else -> "下载 ${recommended.type.platform.label} 版"
@@ -90,7 +93,7 @@ internal fun Downloads() {
             }
             Text(
                 when {
-                    device.platform == Platform.IOS -> "iPhone 和 iPad 暂无安装包"
+                    device.platform == Platform.IOS -> "通过邮件申请 TestFlight 邀请"
                     recommended != null -> recommended.type.compatibility
                     release != null -> "点击箭头选择安装包"
                     loading -> "正在获取版本信息…"
@@ -129,7 +132,6 @@ private fun VersionList(packages: List<ReleasePackage>) {
             P(attrs = { classes("versions-note") }) {
                 A(href = LATEST_RELEASE_URL) { Text("在发布页查看安装包") }
             }
-            return@Div
         }
 
         val byPlatform = packages.groupBy { it.type.platform }
@@ -163,11 +165,9 @@ private fun VersionList(packages: List<ReleasePackage>) {
                 }
             }
         }
-        byPlatform[Platform.IOS]?.firstOrNull()?.let { simulator ->
-            P(attrs = { classes("versions-note") }) {
-                Text("iOS 仅提供模拟器包。 ")
-                A(href = simulator.url) { Text(simulator.type.label) }
-            }
+        P(attrs = { classes("versions-note") }) {
+            Text("iPhone 和 iPad · ")
+            A(href = IOS_INVITE) { Text("申请 TestFlight 内测") }
         }
     }
 }
